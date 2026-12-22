@@ -131,3 +131,5 @@ First public release under the MIT License.
   `[ui] language` from an existing `config.toml`, otherwise English. The installer passes its language to the
   scripts it runs.
 - Optional Windows Firewall rules that block all network traffic for the program (`scripts\firewall-block.ps1`).
+- Command-line checks (`--selftest`, `--transcribe-file`, `--record`): a Whisper model that is not downloaded is
+  reported in the console with the way to download it; `--selftest` lists it as missing and checks the rest.

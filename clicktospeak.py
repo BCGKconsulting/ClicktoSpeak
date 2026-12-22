@@ -1979,11 +1979,18 @@ def _wait_event(q: queue.Queue, wanted: str, timeout: float):
 
 
 def _start_worker_cli(cfg: dict, state: dict):
+    # Brak modelu to zwykła sytuacja po instalacji (pobierany jest jeden z dwóch): komunikat w konsoli z nazwą
+    # skryptu pobierania i kod 1, bez okna błędu krytycznego i bez startu procesu modelu.
+    try:
+        model_dir = C.resolve_model_dir(cfg, state["model"])
+    except FileNotFoundError as e:
+        print(e)
+        return None, None
     q: queue.Queue = queue.Queue()
     mgr = WorkerManager(cfg, q)
     t0 = time.perf_counter()
     mgr.start(state["model"])
-    print(f"model: {state['model']} -> {C.resolve_model_dir(cfg, state['model'])}")
+    print(f"model: {state['model']} -> {model_dir}")
     print(t("status.loading"))
     ready = _wait_event(q, "ready", 300)
     if not ready:

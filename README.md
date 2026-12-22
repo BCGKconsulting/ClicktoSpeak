@@ -363,7 +363,7 @@ Command-line diagnostics (in the program folder, with a console):
 
 ```powershell
 .venv\Scripts\python.exe clicktospeak.py --selftest
-.venv\Scripts\python.exe clicktospeak.py --transcribe-file recording.wav --model large-v3-turbo --language en
+.venv\Scripts\python.exe clicktospeak.py --transcribe-file recording.wav --language en
 .venv\Scripts\python.exe clicktospeak.py --record 5
 ```
 

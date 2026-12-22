@@ -369,7 +369,7 @@ Diagnostyka z wiersza poleceń (w katalogu programu, z konsolą):
 
 ```powershell
 .venv\Scripts\python.exe clicktospeak.py --selftest
-.venv\Scripts\python.exe clicktospeak.py --transcribe-file nagranie.wav --model large-v3-turbo --language pl
+.venv\Scripts\python.exe clicktospeak.py --transcribe-file nagranie.wav --language pl
 .venv\Scripts\python.exe clicktospeak.py --record 5
 ```
 

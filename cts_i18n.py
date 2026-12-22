@@ -737,7 +737,7 @@ def has(key: str) -> bool:
     return key in STRINGS[DEFAULT]
 
 
-def t(key: str, **kw) -> str:
+def t(key: str, /, **kw) -> str:  # klucz tylko pozycyjnie: pole tekstu może się nazywać {key}
     """Tekst w bieżącym języku, z polami w stylu str.format. Brak w bieżącym języku -> en; brak w en -> klucz."""
     for lang in (_current, DEFAULT):
         text = STRINGS.get(lang, {}).get(key)
