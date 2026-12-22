@@ -1,0 +1,20 @@
+# ClicktoSpeak — nic z danych użytkownika (konfiguracja, słownik, logi, nagrania) ani dużych binariów nie trafia do gita.
+.venv/
+__pycache__/
+*.pyc
+models/
+wheelhouse/
+logs/
+state.json
+config.toml
+vocabulary.txt
+tools/hygiene/local_patterns.txt
+secrets/
+debug/
+bench/*.wav
+bench/*.log
+bench/_patch_*.py
+*.lnk
+# testy slownika zawieraja prawdziwe nazwy z vocabulary.txt
+bench/ref_vocab_*.txt
+bench/vocab_results_*.md

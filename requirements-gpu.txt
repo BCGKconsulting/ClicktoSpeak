@@ -1,0 +1,5 @@
+# ClicktoSpeak - biblioteki CUDA 12 dla karty NVIDIA (oprogramowanie NVIDIA, licencja wlasnosciowa: NVIDIA CUDA EULA).
+# Instalowane razem z requirements.txt przez scripts\install.ps1; flaga -CpuOnly je pomija.
+# Dokladne wersje (takze posredniej nvidia-cuda-nvrtc-cu12): requirements.lock.txt.
+nvidia-cublas-cu12>=12.9,<12.10
+nvidia-cuda-runtime-cu12>=12.9,<12.10

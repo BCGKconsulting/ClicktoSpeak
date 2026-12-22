@@ -1,0 +1,7 @@
+#!/bin/bash
+# Skan prywatności i sekretów przed każdym commitem (repo ClicktoSpeak). Włączany przez
+# `git config core.hooksPath .githooks` (raz w każdym klonie; zob. CONTRIBUTING.md).
+# Nie omijać (--no-verify). Reguły: tools/hygiene/scan.py.
+root="$(git rev-parse --show-toplevel)"
+if command -v python3 >/dev/null 2>&1; then PY=python3; else PY=python; fi
+exec "$PY" "$root/tools/hygiene/scan.py" --staged

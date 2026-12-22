@@ -1,0 +1,116 @@
+{
+ "int8_float16": {
+  "load_s": 8.4,
+  "vram_delta_mb": 1564,
+  "vram_total_mb": 2930,
+  "files": {
+   "pl_long.wav": {
+    "seconds_best": 7.54,
+    "seconds_all": [
+     8.88,
+     7.54
+    ],
+    "wer": 0.0495,
+    "ref_words": 101,
+    "punct": 18,
+    "conf": -0.051,
+    "text": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, 24 października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć 120 tysięcy złotych, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o 10, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź."
+   },
+   "en_long.wav": {
+    "seconds_best": 5.3,
+    "seconds_all": [
+     6.7,
+     5.3
+    ],
+    "wer": 0.1172,
+    "ref_words": 128,
+    "punct": 21,
+    "conf": -0.076,
+    "text": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, the 24th of October. Second, the budget for the first quarter must not exceed $120,000, and any change requires the director's approval. Third, the team meeting moves to Wednesday at 10, in the conference room Mr. Kowalski will prepare the presentation, and Ms. Nowak will collect comments from the other participants. Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply."
+   },
+   "pl_short.wav": {
+    "seconds_best": 2.06,
+    "seconds_all": [
+     2.06,
+     2.85
+    ],
+    "wer": 0.05,
+    "ref_words": 20,
+    "punct": 4,
+    "conf": -0.041,
+    "text": "Proszę przypomnieć mi jutro o 9, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika."
+   },
+   "pl_urzad.wav": {
+    "seconds_best": 3.17,
+    "seconds_all": [
+     4.09,
+     3.17
+    ],
+    "wer": 0.2051,
+    "ref_words": 39,
+    "punct": 4,
+    "conf": -0.02,
+    "text": "Zgodnie z artykułem 38 ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie 30 dni. Kwota 23 500 zł została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków."
+   }
+  },
+  "nondeterministic": [],
+  "vram_after_release_mb": 1421
+ },
+ "float16": {
+  "load_s": 5.1,
+  "vram_delta_mb": 2984,
+  "vram_total_mb": 4414,
+  "files": {
+   "pl_long.wav": {
+    "seconds_best": 6.2,
+    "seconds_all": [
+     7.41,
+     6.2
+    ],
+    "wer": 0.0495,
+    "ref_words": 101,
+    "punct": 18,
+    "conf": -0.051,
+    "text": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, 24 października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć 120 tysięcy złotych, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o 10, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź."
+   },
+   "en_long.wav": {
+    "seconds_best": 5.08,
+    "seconds_all": [
+     5.36,
+     5.08
+    ],
+    "wer": 0.2266,
+    "ref_words": 128,
+    "punct": 17,
+    "conf": -0.094,
+    "text": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, the 24th of October. Second, the budget for the first quarter must not exceed $120,000, and any change requires the director's approval. Third, the team meeting moves to Wednesday at 10, in the conference room Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply."
+   },
+   "pl_short.wav": {
+    "seconds_best": 1.7,
+    "seconds_all": [
+     1.73,
+     1.7
+    ],
+    "wer": 0.05,
+    "ref_words": 20,
+    "punct": 4,
+    "conf": -0.06,
+    "text": "Proszę przypomnieć mi jutro o 9, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika."
+   },
+   "pl_urzad.wav": {
+    "seconds_best": 2.24,
+    "seconds_all": [
+     2.24,
+     2.96
+    ],
+    "wer": 0.2051,
+    "ref_words": 39,
+    "punct": 4,
+    "conf": -0.02,
+    "text": "Zgodnie z artykułem 38 ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie 30 dni. Kwota 23 500 zł została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków."
+   }
+  },
+  "nondeterministic": [],
+  "vram_after_release_mb": 1417
+ }
+}

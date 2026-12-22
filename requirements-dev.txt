@@ -1,0 +1,4 @@
+# Zależności testów bez GPU (CI i lokalny pytest). Aplikacja ma własne requirements.lock.txt.
+pytest>=8
+numpy>=1.26
+ruff==0.17.1  # lint: konfiguracja w pyproject.toml; wersja przypięta, bo nowe wersje dodają reguły

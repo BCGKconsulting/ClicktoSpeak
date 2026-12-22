@@ -1,0 +1,13 @@
+# Pliki pomijane w kopii publicznej (tools/public/export.py).
+# Jedna ścieżka albo wzorzec glob w linii, względem korzenia repo, z "/" jako separatorem.
+# Wpis zakończony "/" pomija cały katalog. "#" zaczyna komentarz. Pliki zostają w repozytorium źródłowym.
+
+# Instrukcja dla narzędzi programistycznych (w kopii publicznej: CONTRIBUTING.md)
+CLAUDE.md
+
+# Wewnętrzne opisy zadań
+docs/*-brief.md
+
+# Konfiguracja środowiska programistycznego
+tools/cloud/
+.claude/

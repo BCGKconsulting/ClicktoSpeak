@@ -1,0 +1,30 @@
+# ClicktoSpeak - names vocabulary: proper names suggested to the speech model. One name per line, # starts a comment.
+# PL: słownik nazw własnych podpowiadanych modelowi. Jedna nazwa w linii, # zaczyna komentarz.
+#
+# scripts\install.ps1 copies this file to vocabulary.txt (only if vocabulary.txt does not exist yet).
+# Edit vocabulary.txt, not this file: in Settings... > Names vocabulary, or in any text editor
+# (then reload the model: Tools > Free GPU, then Load model, or restart the program).
+#
+# Add only names the model gets wrong: people, customers, products, tools. Write them exactly as they
+# should be spelled (letter case matters). The list is a hint added to the prompt, not a find-and-replace,
+# so correct spelling is likely but not guaranteed. It is shared by all dictation languages.
+# Keep it short: a few dozen names at most. The settings panel warns above 60 names, because a long list
+# pushes the punctuation style example out of the prompt.
+# A name cannot contain "#" (everything after "#" is a comment).
+#
+# PL: wpisuj tylko nazwy, które model przekręca, w pisowni docelowej. Najwyżej kilkadziesiąt nazw:
+# panel ostrzega powyżej 60, bo długa lista wypiera z podpowiedzi wzorzec interpunkcji.
+#
+# People and organizations below are fictional; the tools are well-known public products.
+# PL: osoby i organizacje poniżej są fikcyjne; narzędzia to znane, publiczne produkty.
+
+# people / osoby
+Anna Kowalska
+Jan Nowak
+
+# organizations / organizacje
+Urząd Miasta
+
+# tools / narzędzia
+Jira
+Confluence

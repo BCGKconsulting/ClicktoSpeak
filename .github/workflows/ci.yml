@@ -1,0 +1,37 @@
+# Testy bez GPU na każdy pull request i push do main: te same trzy sprawdzenia, które kontrybutor
+# uruchamia przed otwarciem PR (CONTRIBUTING.md, „Checks”). Bez sekretów, bez modelu i bez Windowsa —
+# testy GPU, mikrofonu i Windowsa są pomijane przez skipif i sprawdzane lokalnie.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# nowy push do tego samego PR przerywa poprzedni przebieg: nie ma sensu liczyć starej wersji
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Zależności testów
+        run: python -m pip install -r requirements-dev.txt
+      - name: pytest
+        run: python -m pytest -q
+      - name: py_compile
+        run: python -m py_compile *.py
+      - name: Skan prywatności
+        run: python tools/hygiene/scan.py

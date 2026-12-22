@@ -1,0 +1,232 @@
+# ClicktoSpeak configuration.
+# After editing this file, restart the program: "Quit" in the tray menu, then start it the usual way
+# (.venv\Scripts\ClicktoSpeak.exe clicktospeak.py in the program folder; after an installation with autostart also
+# through the "ClicktoSpeak" task in Task Scheduler or by signing in again; without autostart that task does not exist).
+# Settings changed from the tray menu (language, model, GPU) are kept separately in state.json.
+# Menu and panel item names are given as they appear in the English interface.
+
+[hotkey]
+# Push-to-talk keys. The program SWALLOWS them, so other programs do not see them: pick keys you do not
+# otherwise use. Available names: right_ctrl | left_ctrl | right_shift | left_shift | right_alt | left_alt | caps_lock |
+# menu | scroll_lock | pause | print_screen | insert | f13..f24 | "0xNN" (any Virtual-Key code). Empty string = key
+# disabled. The easiest way to change them is "Settings…" -> "Keys" (takes effect at once, no restart); a choice
+# made in the panel is remembered in state.json and from then on takes precedence over the values below.
+key = "right_ctrl"             # main key: language as set in the tray menu ("Dictation language")
+key_pl = ""                    # separate key that forces POLISH (no language detection)
+key_en = "menu"                # separate key that forces ENGLISH (the menu key next to the right Ctrl)
+tap_lock_seconds = 0.4         # a tap shorter than this locks recording on until the next tap
+max_recording_seconds = 600    # safety limit: a longer recording stops by itself and goes to transcription
+min_recording_seconds = 0.3    # shorter recordings are ignored
+
+[audio]
+device = "default"             # "default" = the Windows default microphone; or part of a microphone name from Windows Sound settings
+sample_rate = 16000
+# Mic volume guard: messengers and voice modes with automatic gain control lower the Windows default microphone
+# in steps of about 6 points (95 -> 89 -> 83), and Windows has no lock. When enabled, any drop below mic_guard_level
+# (in %) is restored to that value within about 0.3 s; raising it above the target is left alone.
+# Note: the guard also undoes a deliberate change with the slider in Windows settings; then turn it off or lower the target.
+# These are only starting values: after the first run the "Settings…" panel takes precedence (state.json).
+mic_guard = false              # true = guard the volume of the default microphone
+mic_guard_level = 95           # target in percent, 0–100 (values outside the range are clamped)
+# Pause music and video while the microphone is in use (a call, dictation in another program): when the microphone
+# is released, the program resumes only what it paused itself (after 2 s of silence). Needs the PyWinRT packages
+# from requirements.txt; without them the menu switches are disabled.
+# These are only starting values: after the first run the "Features" menu and the "Settings…" panel take
+# precedence (state.json).
+media_pause_mic = false        # true = pause playback when any application uses the microphone
+media_pause_dictation = true   # also while dictating in ClicktoSpeak itself (works only with media_pause_mic = true)
+# A second, independent trigger: when one application is playing (e.g. Spotify) and another starts playing (a voice
+# message, a video in the browser), the program pauses the first one and resumes it when the second one ends. Short
+# notification sounds pause nothing. Two sources in one application (two tabs of the same browser) are a single
+# session for the system: out of reach.
+media_pause_other = false      # true = pause the earlier source when another application starts playing
+# Smooth fade (application volume in the system mixer, not the master volume): when another application starts
+# playing, the earlier source fades out at once and the pause follows after confirmation; on a false alarm the volume
+# comes back without a pause. A resumed source (after either trigger) fades back in from silence. Application volume
+# is always restored, also after a program crash (at the next start). An application without a reliable volume
+# session (e.g. two processes with a matching name): pause without fading, as with false. Also in the "Settings…" panel.
+media_pause_fade = true        # false = pause and resume at once, without changing the application volume
+# Only in this file (not in the panel); the three options below take effect after restarting the program.
+# How many seconds a new source with a media session (player, browser) must play without a break before the earlier
+# one is paused: the pause comes about 0.3–0.6 s after it starts. A short "playing" while switching tracks does nothing.
+# At least 0.2 s, at most 5 s (values outside the range are clamped). Applications without a media session (a voice
+# message in a messenger) have a fixed, longer threshold of 2 s: this protects against notification sounds.
+media_pause_other_delay = 0.3
+# Applications that hold the microphone without meaning a call (part of the process name, case-insensitive):
+media_pause_ignored_apps = ["NVIDIA Broadcast", "VoiceMeeter", "obs", "IntelAudioService"]
+# Only playback sources whose application ID contains one of these parts are paused: this way the program
+# does not stop the sound of the messenger in which a call is going on.
+media_pause_sources = ["Chrome", "Msedge", "Edge", "Opera", "Brave", "Firefox", "Spotify", "Chromium", "Vivaldi",
+                       "Yandex"]
+
+[model]
+default = "large-v3"           # key from [model.repos]; large-v3 = best quality, large-v3-turbo = faster
+default_cpu = "large-v3-turbo" # CPU fallback (device = "auto" without a working NVIDIA card): this lighter model
+                               # instead of default, if it is in the local cache. A model chosen in the tray other
+                               # than default and an explicit device = "cuda"/"cpu" are not replaced. "" = always default.
+device = "auto"                # auto = NVIDIA card (CUDA) when the CUDA libraries and a card are present; otherwise CPU
+                               # straight away (fallback, slower). cuda | cpu = that device (on a CUDA error the
+                               # program switches to cpu by itself).
+compute_type_cuda = "auto"     # auto = tried in order: int8_float16 (about 1.6 GB VRAM for large-v3), float16 (2.9 GB,
+                               # at the limit of a 6 GB card), int8, float32; the first that works wins (entry in logs\worker.log).
+                               # An explicit value, e.g. "int8_float16", or a list ["int8_float16", "int8"] = only those.
+compute_type_cpu = "auto"      # auto = int8, then float32; explicit value as above
+cpu_threads = 0                # CPU threads for Whisper: 0 = auto (half of the logical threads, usually the core count)
+beam_size = 5
+vad_filter = true              # Silero silence filter (local, part of faster-whisper) reduces hallucinations
+context = false                # false: each 30-second window is transcribed independently: safe and fast,
+                               # but the next window sometimes lacks capital letters and commas.
+                               # true: the model sees the earlier text, so punctuation is continuous, but
+                               # transcription takes about 3x longer and the risk of a repeated passage grows
+                               # (an 8-word repetition guard is then enabled).
+# Splitting on pauses: Whisper decodes fixed 30 s windows and with longer recordings can lose whole minutes of
+# speech after the first window (measured with bench\: 112 of 197 words at 100 s). Instead, the program cuts the
+# recording in the middle of the longest pause before the limit and transcribes the pieces separately; no word is cut.
+split_on_pauses = true
+split_max_seconds = 28.0          # maximum piece length (margin below the 30 s window)
+split_min_pause_ms = 300          # shortest silence counted as a pause
+split_late_window_seconds = 12.0  # a pause to cut at is searched for in the last 12 s before the limit (longer pieces = fewer cuts)
+# Hallucination filters: when background sound remains after speech (music video, TV, breathing), the model can add
+# an echo of the prompt (style example and vocabulary), "Thank you" (in either language) or garbage in a foreign script.
+# trim_tail cuts the end of the recording after the last stretch of speech; hallucination_filter drops segments
+# without speech, looping ones, ones in a foreign script and ones made only of vocabulary names. Dropped segments
+# are counted in logs\worker.log (without content).
+hallucination_filter = true
+trim_tail = true
+# Free the card when idle: after this many minutes without dictation the model is unloaded from the GPU (like
+# "Free GPU (unload model)" in the tray) to give about 1.6 GB of VRAM back to other programs. The first dictation
+# after unloading waits about 10 s for the model.
+# With AI correction on, it waits longer by the time needed to load the correction model (measured 2–3 s),
+# because the correction model is unloaded together with Whisper.
+# 0 = off (default). This is only a starting value: after the first run the choice from the
+# "Free GPU when idle" submenu (Never, 10/20/60 min), remembered in state.json, takes precedence and
+# a change here no longer has an effect.
+unload_after_minutes = 0
+# Watchdog: protects against a model process that stops responding and leaves later recordings waiting forever.
+# When transcribing a recording takes longer than max(watchdog_seconds, 3 x audio length) (4 times longer on the CPU),
+# the program restarts the model process and sends the waiting recordings again; a second hang on the same recording
+# = an error window. watchdog_seconds = 0 turns restarts off (at least 15 s); with AI correction the limit is 45 s longer.
+# hang_dump = true: on a hang the model process writes its call stack to logs\worker-hang.log (without dictated
+# text) for diagnosis; false turns the dump off. The file rotates like worker.log: above 1 MB to .1, then .2.
+watchdog_seconds = 45
+hang_dump = true
+hf_hub_dir = "~/.cache/huggingface/hub"   # local model cache; the program downloads NOTHING
+
+[model.repos]                  # name -> repo in the local cache (CTranslate2 format)
+"large-v3" = "Systran/faster-whisper-large-v3"
+"large-v3-turbo" = "mobiuslabsgmbh/faster-whisper-large-v3-turbo"
+
+[model.paths]                  # optional: the model folder directly (must contain model.bin), e.g.
+# "large-v3" = "D:/models/faster-whisper-large-v3"
+
+[language]
+mode = "auto"                  # auto | pl | en  (starting value; change it in the tray)
+allowed = ["pl", "en"]         # auto chooses only among these languages
+mismatch_warning = false       # OFF. true = when you force a language with a key and the recording sounds completely
+                               # different, the program shows a warning window (and does not paste the text in quick add).
+                               # It then costs an extra language check on every forced dictation.
+cross_check = true             # when language detection is uncertain (usually with short utterances),
+                               # the program transcribes the recording in BOTH languages and picks the version
+                               # the model itself rates as more confident. Protects against "translating" English
+                               # speech into Polish. Costs one extra pass, only in uncertain cases.
+
+vocabulary_file = "vocabulary.txt"   # vocabulary of proper names (people, clients, tools) suggested to the model,
+                                     # one name per line; read every time the model is loaded
+
+[language.prompt]
+# Starting example given to the model before transcription. It does not change the content, it sets the WRITING STYLE.
+# The shape matters: a few SHORT sentences with full stops plus one with a comma and a question. Then the model
+# splits speech into sentences instead of joining it with commas. Measurements on continuous speech (no pauses):
+#   no example                      -> 1 full stop, 0 commas (or no punctuation at all)
+#   example with commas only        -> 1 full stop, 8 commas (one long sentence)
+#   mixed example (below)           -> 4 full stops, 6 commas
+# On speech with pauses all variants give the same result. Empty string = no example.
+pl = "Dobrze. Wyjaśnię to teraz krótko. To jest proste, naprawdę. Masz teraz chwilę? Tak, oczywiście. Nie ma problemu."
+en = "Okay. Let me explain this briefly. It is simple, really. Do you have a moment? Yes, of course. No problem."
+
+[ui]
+language = "en"                # interface language: en | pl
+history_size = 5               # recent transcriptions in the tray menu (RAM only, gone after closing)
+quick_add = false              # starting value of "Quick add": true = right after transcription Ctrl+V into the active
+                               # window, without the popup (the text goes to the clipboard anyway); also toggled in the tray menu
+pulse_processing = true        # the tray icon pulses (brightens and dims) during processing,
+                               # so you can see that work is going on; false = steady yellow
+window_width = 640
+window_height = 280
+
+[privacy]
+clipboard_history = false      # false = the text in the clipboard gets the flags "do not keep in clipboard history (Win+V),
+                               # do not sync to the cloud"; true = a normal clipboard entry
+keep_last_recording = false    # DIAGNOSTICS. true = after each recording the file debug\last.wav is overwritten
+                               # (the only place where audio is written to disk). Turn it on only while looking for
+                               # the cause of lost words, then turn it off and delete the debug\ folder.
+
+[live]
+# Live preview in a small window that does NOT take focus. The "Live preview" switch in the tray menu
+# turns it on and off; mode sets HOW it works. On the CPU the preview turns itself off (too slow).
+#
+# mode = "chunks" (default): while recording, the program closes finished pieces of speech (cut at pauses,
+#   10–28 s) and transcribes them right away IN FULL, with the complete pipeline: the same as after releasing the key.
+#   The window shows the final text of the closed pieces. After releasing the key only the last, open piece is
+#   left to transcribe, so the result of a long dictation is ready after a few seconds instead of a few dozen.
+#   The GPU works in short bursts (when a piece is closed); ticks without closing run only the speech detector on the CPU.
+#   Language (auto mode) is detected on the first piece, from the whole current buffer; it is settled when the
+#   detector is confident or after the cross-check. A piece quieter than 30% of the loudest one (background) and a
+#   tail without speech are not sent to the model.
+#   The text can differ from a transcription of the whole recording only where the pieces were cut.
+# mode = "draft": every tick_seconds a quick transcription (beam 1) of the current passage; text before the last
+#   pause in black, the rest in grey. After releasing the key the whole recording goes through the full path from scratch.
+#   GPU at 50–80 W the whole time you speak, the final wait is unchanged.
+# mode = "off": no preview (same as the switch in the tray turned off).
+# If something goes wrong in chunks mode (a piece fails, switch to CPU, model process restart, model change),
+# the whole recording still goes through the normal, full path: nothing is lost, at worst there is no speed-up.
+# Exception: "Free GPU (unload model)" in the tray and an error that prevents the model from loading (error window)
+# discard the recordings waiting in the queue, including one that is waiting for its last piece.
+enabled = true
+mode = "chunks"                # chunks | draft | off
+tick_seconds = 1.5             # how often to check the buffer, in seconds (chunks: speech detector only; draft: transcription)
+min_audio_seconds = 1.0        # first scan/preview only after this many seconds of recording
+min_chunk_seconds = 10.0       # chunks: a piece is closed at a pause only this many seconds after it started;
+                               # without a pause it is closed at [model] split_max_seconds (28 s) at the latest
+chunk_pause_seconds = 0.7      # chunks: the pause at which a piece is closed (the first one after min_chunk_seconds);
+                               # a shorter one cuts in the middle of a thought and changes punctuation at the boundary
+anchor = "bottom_right"        # bottom_right = bottom right corner of the monitor with the cursor | cursor = below the cursor
+window_width = 520
+window_height = 170
+# Draft mode only. Measurements on a 6 GB NVIDIA card: passage 3 s -> 0.7 s, 6 s -> 0.9 s, 10 s -> 1.3 s, 15 s -> 1.8 s.
+pause_seconds = 0.5            # a pause in speech after which the text before it counts as confirmed
+max_window_seconds = 15        # speech without pauses: after this many seconds the older part is confirmed anyway
+beam_size = 1                  # 1 = fastest (draft); 2 = slightly better, about 15% slower
+
+[correction]
+# AI correction layer: punctuation, capital letters, obvious mishearings, without changing content or style.
+# By default ONLY LOCAL: a GGUF model loaded in the model process through llama.cpp (no server, no network).
+# Installing the library and the model: scripts\install-correction.ps1 (downloads the files with the base Python,
+# because the Python in .venv is cut off from the network by firewall rules). Turning it on: tray menu
+# "AI correction (local model)".
+# Measurements (6 GB NVIDIA card, Qwen2.5-3B Q4_K_M): loading 2 s, +2.4 GB VRAM, correction 0.6–1.4 s for
+# 15–80 words and 2–3.5 s for ~130 words; Whisper with the correction model in memory is 15–30% slower.
+# Safety check: if the corrected text differs from the original by more than max_change of the words, the correction
+# is rejected and the raw Whisper result is used (entry in logs\worker.log). The original is available in the popup (Quick add shows no popup).
+enabled = false                # starting value of the tray switch; the switch loads the correction model at once
+                               # (on) or closes it and frees its memory (off), without restarting the program;
+                               # on the CPU and with cloud correction the local model is not loaded in advance
+backend = "llama_cpp"          # llama_cpp (in process, recommended) | ollama (local server 127.0.0.1)
+model_path = "models/qwen2.5-3b-instruct-q4_k_m.gguf"   # path relative to the program folder
+n_gpu_layers = -1              # -1 = whole model on the GPU (about 2.4 GB VRAM); when memory runs out the program
+                               # tries 20 layers by itself, then the CPU (slower)
+n_ctx = 4096
+cpu_threads = 0                # CPU threads for llama.cpp: 0 = auto (like [model] cpu_threads)
+ollama_url = "http://127.0.0.1:11434"   # only a local address is accepted
+ollama_model = "qwen2.5:3b"
+max_change = 0.15              # reject a correction that changes more than 15% of the words
+timeout_seconds = 8
+min_words = 3                  # shorter utterances are not corrected
+# CLOUD (Anthropic): only through the explicit tray switch "AI correction in the CLOUD (text leaves this computer)";
+# the dictated text leaves the computer. It is never remembered between runs. Needs: scripts\install-correction.ps1 -Cloud
+# and an API key in the file below (one line, no quotes).
+cloud_model = "claude-opus-5-5"
+anthropic_api_key_file = "secrets/anthropic.key"
+
+[logging]
+level = "INFO"                 # operational log in logs\ (without transcribed text); DEBUG for diagnostics

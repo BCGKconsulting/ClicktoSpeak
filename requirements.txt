@@ -1,0 +1,15 @@
+﻿# ClicktoSpeak - zaleznosci runtime (venv Python 3.11), czesc wspolna dla CPU i GPU.
+# Biblioteki CUDA (karta NVIDIA) sa w requirements-gpu.txt; scripts\install.ps1 instaluje je domyslnie,
+# a z flaga -CpuOnly pomija. Dokladne wersje: requirements.lock.txt (install.ps1 uzywa go jako ograniczen).
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+numpy>=2.0,<2.5
+sounddevice>=0.5,<0.6
+pystray>=0.19.5,<0.20
+Pillow>=10,<14
+# Pauza muzyki i wideo przy zajetym mikrofonie (cts_mediapause.py): systemowe sesje multimediow Windows przez PyWinRT.
+# Bez tych pakietow modul zglasza "niedostepne" i nic nie robi. Galaz 3.x: dla niej napisano i sprawdzono modul.
+winrt-runtime>=3.2,<4
+winrt-Windows.Foundation>=3.2,<4
+winrt-Windows.Foundation.Collections>=3.2,<4
+winrt-Windows.Media.Control>=3.2,<4

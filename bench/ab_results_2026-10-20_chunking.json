@@ -1,0 +1,251 @@
+{
+ "pl_short.wav": {
+  "audio_s": 10.4,
+  "ref_words": 20,
+  "ref": "Proszę przypomnieć mi jutro o dziewiątej, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 2.6,
+    "wer": 0.05,
+    "words": 20,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Proszę przypomnieć mi jutro o 9, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika."
+   },
+   "B_batched_vad": {
+    "seconds": 2.19,
+    "wer": 0.05,
+    "words": 20,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Proszę przypomnieć mi jutro o 9, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika."
+   },
+   "C_pauzy": {
+    "seconds": 2.19,
+    "wer": 0.05,
+    "words": 20,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": [],
+    "text": "Proszę przypomnieć mi jutro o 9, żebym wysłał raport kwartalny do księgowości. Załącznik jest już gotowy, brakuje tylko podpisu kierownika."
+   }
+  }
+ },
+ "pl_urzad.wav": {
+  "audio_s": 20.5,
+  "ref_words": 39,
+  "ref": "Zgodnie z artykułem trzydziestym ósmym ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie trzydziestu dni. Kwota dwadzieścia trzy tysiące pięćset złotych została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 4.65,
+    "wer": 0.2051,
+    "words": 36,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Zgodnie z artykułem 38 ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie 30 dni. Kwota 23 500 zł została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków."
+   },
+   "B_batched_vad": {
+    "seconds": 4.62,
+    "wer": 0.2051,
+    "words": 36,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Zgodnie z artykułem 38 ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie 30 dni. Kwota 23 500 zł została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków."
+   },
+   "C_pauzy": {
+    "seconds": 4.57,
+    "wer": 0.2051,
+    "words": 36,
+    "punct": 4,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": [],
+    "text": "Zgodnie z artykułem 38 ustawy o finansach publicznych, jednostka budżetowa rozlicza dotację celową w terminie 30 dni. Kwota 23 500 zł została przekazana na rachunek gminy Wzorcowo. Proszę zweryfikować numer identyfikacyjny kontrahenta oraz datę wpływu środków."
+   }
+  }
+ },
+ "pl_long.wav": {
+  "audio_s": 49.1,
+  "ref_words": 101,
+  "ref": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, dwudziestego czwartego października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć stu dwudziestu tysięcy złotych, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o dziesiątej, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 10.77,
+    "wer": 0.0495,
+    "words": 99,
+    "punct": 18,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, 24 października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć 120 tysięcy złotych, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o 10, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź."
+   },
+   "B_batched_vad": {
+    "seconds": 5.37,
+    "wer": 0.0693,
+    "words": 99,
+    "punct": 19,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, 24 października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć 120 tys. zł, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o 10, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź."
+   },
+   "C_pauzy": {
+    "seconds": 10.77,
+    "wer": 0.0495,
+    "words": 99,
+    "punct": 18,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": [
+     22.0
+    ],
+    "text": "Dzień dobry. W nawiązaniu do naszej rozmowy z zeszłego tygodnia przesyłam krótkie podsumowanie ustaleń. Po pierwsze, projekt umowy ma trafić do działu prawnego do piątku, 24 października. Po drugie, budżet na pierwszy kwartał nie może przekroczyć 120 tysięcy złotych, a każda zmiana wymaga zgody dyrektora. Po trzecie, spotkanie zespołu przenosimy na środę o 10, w sali konferencyjnej na trzecim piętrze. Pan Kowalski przygotuje prezentację, a pani Nowak zbierze uwagi od pozostałych uczestników. Czy mógłby pan jeszcze sprawdzić, kto odpowiada za archiwizację dokumentów? Moim zdaniem to najważniejsza sprawa, bo bez tego cały harmonogram się rozjedzie. Dziękuję i czekam na odpowiedź."
+   }
+  }
+ },
+ "en_long.wav": {
+  "audio_s": 50.5,
+  "ref_words": 128,
+  "ref": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, the twenty-fourth of October. Second, the budget for the first quarter must not exceed one hundred and twenty thousand dollars, and any change requires the director's approval. Third, the team meeting moves to Wednesday at ten, in the conference room on the third floor. Mister Kowalski will prepare the presentation, and Miss Nowak will collect comments from the other participants. Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 6.56,
+    "wer": 0.1172,
+    "words": 119,
+    "punct": 21,
+    "lost_runs": [
+     "one hundred and twenty thousand dollars  ->  120 000",
+     "on the third floor mister  ->  mr"
+    ],
+    "lost_words": 11,
+    "cuts_s": null,
+    "text": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, the 24th of October. Second, the budget for the first quarter must not exceed $120,000, and any change requires the director's approval. Third, the team meeting moves to Wednesday at 10, in the conference room Mr. Kowalski will prepare the presentation, and Ms. Nowak will collect comments from the other participants. Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply."
+   },
+   "B_batched_vad": {
+    "seconds": 3.62,
+    "wer": 0.1016,
+    "words": 121,
+    "punct": 22,
+    "lost_runs": [
+     "the twenty fourth of  ->  24",
+     "one hundred and twenty thousand dollars  ->  120 000"
+    ],
+    "lost_words": 10,
+    "cuts_s": null,
+    "text": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, 24 October. Second, the budget for the first quarter must not exceed $120,000, and any change requires the director's approval. Third, the team meeting moves to Wednesday at 10, in the conference room on the third floor. Mr. Kowalski will prepare the presentation, and Ms. Nowak will collect comments from the other participants. Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply."
+   },
+   "C_pauzy": {
+    "seconds": 6.66,
+    "wer": 0.0859,
+    "words": 123,
+    "punct": 22,
+    "lost_runs": [
+     "one hundred and twenty thousand dollars  ->  120 000"
+    ],
+    "lost_words": 6,
+    "cuts_s": [
+     23.1
+    ],
+    "text": "Good morning. Following up on our conversation last week, here is a short summary of what we agreed. First, the draft contract should reach the legal department by Friday, the 24th of October. Second, the budget for the first quarter must not exceed $120,000, and any change requires the director's approval. Third, the team meeting moves to Wednesday at 10, in the conference room on the third floor. Mr. Kowalski will prepare the presentation, and Ms. Nowak will collect comments from the other participants. Could you also check who is responsible for archiving the documents? In my opinion that is the most important issue, because without it the whole schedule falls apart. Thank you, and I look forward to your reply."
+   }
+  }
+ },
+ "pl_xlong.wav": {
+  "audio_s": 100.2,
+  "ref_words": 197,
+  "ref": "Szanowni Państwo, przesyłam notatkę ze spotkania, które odbyło się w poniedziałek, trzynastego października, w siedzibie urzędu. W spotkaniu wzięło udział dziewięć osób, w tym przedstawiciele wydziału finansowego, wydziału organizacyjnego oraz dwóch radców prawnych. Na początku omówiliśmy stan realizacji zadań z poprzedniego kwartału. Większość punktów została zamknięta w terminie, natomiast trzy sprawy wymagają dodatkowych wyjaśnień, ponieważ dokumentacja wpłynęła niekompletna. Pani Wiśniewska zobowiązała się uzupełnić brakujące załączniki do końca tygodnia. Następnie przeszliśmy do kwestii budżetu na kolejny rok. Propozycja zakłada wzrost wydatków na szkolenia o około osiem procent, co uzasadniono rosnącą liczbą nowych pracowników. Dyrektor zwrócił uwagę, że każda pozycja powyżej pięćdziesięciu tysięcy złotych musi mieć osobne uzasadnienie i wskazanie źródła finansowania. Trzecim tematem była zmiana regulaminu pracy zdalnej. Ustaliliśmy, że pracownicy mogą pracować z domu najwyżej dwa dni w tygodniu, a wnioski składa się w systemie elektronicznym z co najmniej trzydniowym wyprzedzeniem. Wyjątki akceptuje bezpośredni przełożony. Na koniec pan Zieliński zapytał o termin wdrożenia nowego systemu obiegu dokumentów. Zgodnie z harmonogramem pierwsze szkolenia odbędą się w listopadzie, a pełne uruchomienie planowane jest na styczeń przyszłego roku. Czy ktoś ma jeszcze uwagi do tej notatki? Jeśli nie, uznam ją za przyjętą i prześlę do wszystkich uczestników. Z wyrazami szacunku.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 7.65,
+    "wer": 0.5787,
+    "words": 89,
+    "punct": 17,
+    "lost_runs": [
+     "na początku omówiliśmy stan realizacji zadań z poprzedniego kwartału większość punktów została zamknięta w terminie natomiast trzy sprawy wymagają dodatkowych wyjaśnień ponieważ dokumentacja wpłynęła niekompletna pani wiśniewska zobowiązała się uzupełnić brakujące załączniki do końca tygodnia następnie przeszliśmy do kwestii budżetu na kolejny rok propozycja zakłada wzrost wydatków na szkolenia o około osiem procent co uzasadniono rosnącą liczbą nowych pracowników dyrektor zwrócił uwagę że każda pozycja powyżej pięćdziesięciu tysięcy złotych musi mieć osobne uzasadnienie i wskazanie źródła finansowania trzecim tematem była zmiana regulaminu pracy zdalnej ustaliliśmy że pracownicy mogą pracować z domu najwyżej dwa dni w tygodniu a wnioski składa się w systemie elektronicznym z co najmniej trzydniowym wyprzedzeniem wyjątki akceptuje bezpośredni przełożony  ->  nie ma problemu dziękuję"
+    ],
+    "lost_words": 112,
+    "cuts_s": null,
+    "text": "Szanowni Państwo, przesyłam notatkę ze spotkania, które odbyło się w poniedziałek, 13 października, w siedzibie Urzędu. W spotkaniu wzięło udział 9 osób, w tym przedstawiciele Wydziału Finansowego, Wydziału Organizacyjnego oraz dwóch radców prawnych. Nie ma problemu. Dziękuję. Na koniec pan Zieliński zapytał o termin wdrożenia nowego systemu obiegu dokumentów. Zgodnie z harmonogramem pierwsze szkolenia odbędą się w listopadzie, a pełne uruchomienie planowane jest na styczeń przyszłego roku. Czy ktoś ma jeszcze uwagi do tej notatki? Jeśli nie, uznam ją za przyjętą i prześlę do wszystkich uczestników. Z wyrazami szacunku."
+   },
+   "B_batched_vad": {
+    "seconds": 7.19,
+    "wer": 0.1371,
+    "words": 174,
+    "punct": 26,
+    "lost_runs": [
+     "czy ktoś ma jeszcze uwagi do tej notatki jeśli nie uznam ją za przyjętą i prześlę do wszystkich uczestników z wyrazami szacunku"
+    ],
+    "lost_words": 22,
+    "cuts_s": null,
+    "text": "Szanowni Państwo, przesyłam notatkę ze spotkania, które odbyło się w poniedziałek, 13 października, w siedzibie Urzędu. W spotkaniu wzięło udział 9 osób, w tym przedstawiciele Wydziału Finansowego, Wydziału Organizacyjnego oraz dwóch radców prawnych. Na początku omówiliśmy stan realizacji zadań z poprzedniego kwartału. Większość punktów została zamknięta w terminie, natomiast trzy sprawy wymagają dodatkowych wyjaśnień, ponieważ dokumentacja wpłynęła niekompletna. Pani Wiśniewska zobowiązała się uzupełnić brakujące załączniki do końca tygodnia. Następnie przeszliśmy do kwestii budżetu na kolejny rok. Propozycja zakłada wzrost wydatków na szkolenia o około 8%, co uzasadniono rosnącą liczbą nowych pracowników. Dyrektor zwrócił uwagę, że każda pozycja powyżej 50 tysięcy złotych musi mieć osobne uzasadnienie i wskazanie źródła finansowania. Trzecim tematem była zmiana regulaminu pracy zdalnej. Ustaliliśmy, że pracownicy mogą pracować z domu najwyżej dwa dni w tygodniu, a wnioski składa się w systemie elektronicznym z co najmniej trzydniowym wyprzedzeniem. Wyjątki akceptuje bezpośredni przełożony. Na koniec pan Zieliński zapytał o termin wdrożenia nowego systemu obiegu dokumentów. Zgodnie z harmonogramem pierwsze szkolenia odbędą się w listopadzie, a pełne uruchomienie planowane jest na styczeń przyszłego roku."
+   },
+   "C_pauzy": {
+    "seconds": 19.82,
+    "wer": 0.0254,
+    "words": 196,
+    "punct": 30,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": [
+     17.0,
+     41.0,
+     58.3,
+     76.0
+    ],
+    "text": "Szanowni Państwo, przesyłam notatkę ze spotkania, które odbyło się w poniedziałek, 13 października, w siedzibie Urzędu. W spotkaniu wzięło udział 9 osób, w tym przedstawiciele Wydziału Finansowego, Wydziału Organizacyjnego oraz dwóch radców prawnych. Na początku omówiliśmy stan realizacji zadań z poprzedniego kwartału. Większość punktów została zamknięta w terminie, natomiast trzy sprawy wymagają dodatkowych wyjaśnień, ponieważ dokumentacja wpłynęła niekompletna. Pani Wiśniewska zobowiązała się uzupełnić brakujące załączniki do końca tygodnia. Następnie przeszliśmy do kwestii budżetu na kolejny rok. Propozycja zakłada wzrost wydatków na szkolenia o około 8%, co uzasadniono rosnącą liczbą nowych pracowników. Dyrektor zwrócił uwagę, że każda pozycja powyżej 50 tysięcy złotych musi mieć osobne uzasadnienie i wskazanie źródła finansowania. Trzecim tematem była zmiana regulaminu pracy zdalnej. Ustaliliśmy, że pracownicy mogą pracować z domu najwyżej dwa dni w tygodniu, a wnioski składa się w systemie elektronicznym z co najmniej trzydniowym wyprzedzeniem. Wyjątki akceptuje bezpośredni przełożony. Na koniec pan Zieliński zapytał o termin wdrożenia nowego systemu obiegu dokumentów. Zgodnie z harmonogramem pierwsze szkolenia odbędą się w listopadzie, a pełne uruchomienie planowane jest na styczeń przyszłego roku. Czy ktoś ma jeszcze uwagi do tej notatki? Jeśli nie, uznam ją za przyjętą i prześlę do wszystkich uczestników. Z wyrazami szacunku."
+   }
+  }
+ },
+ "en_xlong.wav": {
+  "audio_s": 93.5,
+  "ref_words": 238,
+  "ref": "Dear colleagues, here are the notes from the meeting held on Monday, the thirteenth of October, at the main office. Nine people attended, including representatives of the finance department, the organisation department, and two legal advisers. We began by reviewing the status of tasks from the previous quarter. Most items were closed on time, but three cases need further clarification because the documentation arrived incomplete. Miss Wisniewska agreed to provide the missing attachments by the end of the week. We then moved on to the budget for next year. The proposal assumes an increase in training expenses of about eight percent, justified by the growing number of new employees. The director pointed out that every item above fifty thousand dollars must have a separate justification and a named source of funding. The third topic was the change to the remote work policy. We agreed that employees may work from home at most two days a week, and requests must be submitted in the electronic system at least three days in advance. Exceptions are approved by the direct supervisor. Finally, Mister Zielinski asked about the launch date of the new document management system. According to the schedule, the first training sessions will take place in November, and the full rollout is planned for January next year. Does anyone have further comments on these notes? If not, I will consider them accepted and send them to all participants. Kind regards.",
+  "variants": {
+   "A_okna30s": {
+    "seconds": 8.99,
+    "wer": 0.3613,
+    "words": 160,
+    "punct": 22,
+    "lost_runs": [
+     "at most two days a week and requests must be submitted in the electronic system at least three days in advance exceptions are approved by the direct supervisor finally mister zielinski asked about the launch date of the new document management system according to the schedule the first training sessions will take place in november and the full rollout is planned for january next year does anyone have further comments on these notes if not"
+    ],
+    "lost_words": 75,
+    "cuts_s": null,
+    "text": "Dear colleagues, here are the notes from the meeting held on Monday, 13 October, at the main office. Nine people attended, including representatives of the finance department, the organization department, and two legal advisors. We began by reviewing the status of tasks from the previous quarter. Most items were closed on time, but three cases need further clarification because the documentation arrived incomplete. Great. Miss Wisniewska agreed to provide the missing attachments by the end of the week. We then moved on to the budget for next year. The proposal assumes an increase in training expenses of about 8%, justified by the growing number of new employees. The director pointed out that every item above $50,000 must have a separate justification and a named source of funding. The third topic was the change to the remote work policy. We agreed that employees may work from home. I will consider them accepted and send them to all participants. Kind regards."
+   },
+   "B_batched_vad": {
+    "seconds": 5.33,
+    "wer": 0.0504,
+    "words": 234,
+    "punct": 32,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": null,
+    "text": "Dear colleagues, here are the notes from the meeting held on Monday, 13 October, at the main office. Nine people attended, including representatives of the finance department, the organization department, and two legal advisors. We began by reviewing the status of tasks from the previous quarter. Most items were closed on time, but three cases need further clarification because the documentation arrived incomplete. Ms. Wisniewska agreed to provide the missing attachments by the end of the week. We then moved on to the budget for next year. The proposal assumes an increase in training expenses of about 8%, justified by the growing number of new employees. The director pointed out that every item above $50,000 must have a separate justification and a named source of funding. The third topic was the change to the remote work policy. We agreed that employees may work from home at most two days a week, and requests must be submitted in the electronic system at least three days in advance. Exceptions are approved by the direct supervisor. Finally, Mr. Zielinski asked about the launch date of the new document management system. According to the schedule, the first training sessions will take place in November, and the full rollout is planned for January next year. Does anyone have further comments on these notes? If not, I will consider them accepted and send them to all participants. Kind regards."
+   },
+   "C_pauzy": {
+    "seconds": 15.21,
+    "wer": 0.0462,
+    "words": 234,
+    "punct": 31,
+    "lost_runs": [],
+    "lost_words": 0,
+    "cuts_s": [
+     20.4,
+     44.2,
+     68.4
+    ],
+    "text": "Dear colleagues, here are the notes from the meeting held on Monday, 13 October, at the main office. Nine people attended, including representatives of the finance department, the organization department, and two legal advisors. We began by reviewing the status of tasks from the previous quarter. Most items were closed on time, but three cases need further clarification because the documentation arrived incomplete. Miss Wisniewska agreed to provide the missing attachments by the end of the week. We then moved on to the budget for next year. The proposal assumes an increase in training expenses of about 8%, justified by the growing number of new employees. The director pointed out that every item above $50,000 must have a separate justification and a named source of funding. The third topic was the change to the remote work policy. We agreed that employees may work from home at most two days a week, and requests must be submitted in the electronic system at least three days in advance. Exceptions are approved by the direct supervisor. Finally, Mr. Zielinski asked about the launch date of the new document management system. According to the schedule, the first training sessions will take place in November, and the full rollout is planned for January next year. Does anyone have further comments on these notes? If not, I will consider them accepted and send them to all participants. Kind regards."
+   }
+  }
+ }
+}

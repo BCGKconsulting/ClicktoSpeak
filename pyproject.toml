@@ -1,0 +1,23 @@
+# Tylko konfiguracja narzędzi deweloperskich; aplikacja instaluje się z requirements.lock.txt (scripts\install.ps1).
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "wheelhouse", "models"]
+
+[tool.ruff.lint]
+# Łagodny zestaw: błędy składni i stylu (E/W), pewne błędy logiczne (F) i kolejność importów (I).
+select = ["E", "F", "W", "I"]
+# Wyłączone globalnie: poprawka nie byłaby czysto kosmetyczna (łamanie f-stringów i komentarzy, zmiana nazw
+# zmiennych), a zmiana zachowania przy okazji poprawek stylu to niepotrzebne ryzyko.
+ignore = [
+    "E501",  # za długa linia
+    "E741",  # nazwa zmiennej `l`
+]
+
+[tool.ruff.lint.per-file-ignores]
+# skrypt pomiarowy uruchamiany lokalnie na GPU: kilka instrukcji w linii
+"bench/hallu_check.py" = ["E702"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["clicktospeak", "cts_audio", "cts_clipboard", "cts_config", "cts_correct", "cts_hotkey",
+                     "cts_paste", "cts_window", "cts_worker"]

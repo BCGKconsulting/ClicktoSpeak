@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in ClicktoSpeak does not work as described
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. The repository is maintained as is, without a guarantee of support.
+        Do not paste dictated text, recordings, `config.toml`, `vocabulary.txt`, `state.json` or API keys.
+        Security problems: follow SECURITY.md instead of this form.
+  - type: input
+    id: version
+    attributes:
+      label: ClicktoSpeak version
+      description: Tray menu → About, or the commit you installed from.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Graphics card and model
+      description: The graphics card (or "CPU only") and the Whisper model you use.
+      placeholder: "NVIDIA RTX 3060 6 GB, large-v3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, step by step.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt (optional)
+      description: >
+        The lines around the problem from the log (tray menu → Open log…). The log holds times, lengths and
+        reasons, not dictated text. Read the excerpt before you paste it and remove anything you do not want
+        to share, for example folder paths with your user name.
+      render: text

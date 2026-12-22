@@ -1,0 +1,11 @@
+# Wzorzec lokalnego pliku skanu publicznego. Skopiuj jako local_patterns.txt (obok tego pliku) i wpisz własne
+# wzorce: to, czego nie chcesz zobaczyć w kopii publikowanej (nazwy katalogów, wewnętrznych narzędzi, skróty).
+# Plik local_patterns.txt jest w .gitignore i skan nie pozwala go commitować.
+#
+# Format: etykieta = wyrażenie regularne (Python). Etykieta trafia do komunikatu skanu, więc sama nie może
+# zdradzać nazwy. Wielkość liter jest rozróżniana, chyba że wzorzec zaczyna się od (?i). Wiersz zaczynający się
+# od # to komentarz. Przykłady poniżej są fikcyjne.
+
+katalog roboczy = (?i)[A-Z]:[\\/]+Workshop(?!\w)
+nazwa wewnętrznego narzędzia = (?i)DemoRecorder|SampleMuter
+skrót autora = (?<![\w.-])QZ(?![\w-])
