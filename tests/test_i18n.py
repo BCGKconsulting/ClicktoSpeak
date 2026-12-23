@@ -105,8 +105,23 @@ def test_media_pause_labels_name_the_builtin_feature():
 
 def test_dictation_language_names():
     I18N.set_language("en")
-    assert [I18N.lang_name(c) for c in ("pl", "en", "auto", "de")] == ["Polish", "English", "auto (PL/EN)", "de"]
+    assert [I18N.lang_name(c) for c in ("pl", "en", "auto", "de", "fr")] == \
+        ["Polish", "English", "auto (PL/EN)", "German", "fr"]
     assert SW.lang_label("auto") == "Auto (detect PL/EN)" and SW.lang_label("pl") == "Polish"
+
+
+def test_auto_label_lists_languages_from_config(monkeypatch):
+    monkeypatch.setattr(I18N, "_dictation_langs", ("pl", "en"))
+    I18N.setup({"ui": {"language": "en"}, "language": {"allowed": ["pl", "en", "de"]}})
+    assert I18N.t("tray.lang_auto") == "Auto (detect PL/EN/DE)"
+    assert I18N.lang_name("auto") == "auto (PL/EN/DE)" and SW.lang_label("auto") == "Auto (detect PL/EN/DE)"
+    assert SW.lang_label("de") == "German"
+    I18N.set_language("pl")
+    assert I18N.t("tray.lang_auto") == "Auto (wykrywanie PL/EN/DE)" and I18N.lang_name("de") == "niemiecki"
+    # konfiguracja bez listy albo z listą zepsutą nie czyści podpisu: zostaje poprzednia lista
+    for broken in ({}, {"language": {"allowed": []}}, {"language": {"allowed": "de"}}):
+        I18N.setup({"ui": {"language": "en"}, **broken})
+        assert I18N.t("tray.lang_auto") == "Auto (detect PL/EN/DE)"
 
 
 # ----------------------------------------------------------------------------- wybór języka

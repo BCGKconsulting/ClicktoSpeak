@@ -54,7 +54,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "tray.quit": "Quit",
         "tray.load_model": "Load model",
         "tray.unload_model": "Free GPU (unload model)",
-        "tray.lang_auto": "Auto (detect PL/EN)",
+        "tray.lang_auto": "Auto (detect {langs})",
         "tray.keys": "Keys: {keys}",
         "tray.key_menu_language": "menu language ({lang})",
         "tray.file": "Transcribe a file",
@@ -95,7 +95,8 @@ STRINGS: dict[str, dict[str, str]] = {
         # --- języki dyktowania i klawisze ---
         "lang.pl": "Polish",
         "lang.en": "English",
-        "lang.auto": "auto (PL/EN)",
+        "lang.de": "German",
+        "lang.auto": "auto ({langs})",
         "key.right_ctrl": "Right Ctrl",
         "key.left_ctrl": "Left Ctrl",
         "key.right_shift": "Right Shift",
@@ -324,7 +325,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "cli.help_transcribe": "transcribe an audio file and print the result (test)",
         "cli.help_record": "record SEC seconds from the microphone, transcribe and print (test)",
         "cli.help_model": "model key from [model.repos] (this run only)",
-        "cli.help_language": "auto | pl | en (this run only)",
+        "cli.help_language": "auto or a language from [language] allowed, e.g. pl, en (this run only)",
         "cli.metavar_file": "FILE",
         "cli.metavar_seconds": "SEC",
         "cli.err_model": "unknown model '{model}', available: {available}",
@@ -388,7 +389,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "tray.quit": "Zakończ",
         "tray.load_model": "Załaduj model",
         "tray.unload_model": "Zwolnij GPU (wyładuj model)",
-        "tray.lang_auto": "Auto (wykrywanie PL/EN)",
+        "tray.lang_auto": "Auto (wykrywanie {langs})",
         "tray.keys": "Klawisze: {keys}",
         "tray.key_menu_language": "język z menu ({lang})",
         "tray.file": "Transkrybuj plik",
@@ -428,7 +429,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "status.error": "błąd modelu",
         "lang.pl": "polski",
         "lang.en": "angielski",
-        "lang.auto": "auto (PL/EN)",
+        "lang.de": "niemiecki",
+        "lang.auto": "auto ({langs})",
         "key.right_ctrl": "prawy Ctrl",
         "key.left_ctrl": "lewy Ctrl",
         "key.right_shift": "prawy Shift",
@@ -649,7 +651,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "cli.help_transcribe": "transkrybuj plik audio i wypisz wynik (test)",
         "cli.help_record": "nagraj SEK sekund z mikrofonu, transkrybuj i wypisz (test)",
         "cli.help_model": "klucz modelu z [model.repos] (tylko na czas tego uruchomienia)",
-        "cli.help_language": "auto | pl | en (tylko na czas tego uruchomienia)",
+        "cli.help_language": "auto albo język z listy [language] allowed, np. pl, en (tylko na czas tego uruchomienia)",
         "cli.metavar_file": "PLIK",
         "cli.metavar_seconds": "SEK",
         "cli.err_model": "nieznany model '{model}', dostępne: {available}",
@@ -687,6 +689,9 @@ STRINGS: dict[str, dict[str, str]] = {
 }
 
 _current = DEFAULT
+# Języki dyktowania z [language] allowed. Podpisy trybu Auto wyliczają je w polu {langs}: listę można rozszerzyć
+# w config.toml (np. o "de"), a stały napis „PL/EN” mówiłby wtedy nieprawdę o tym, spośród czego program wybiera.
+_dictation_langs: tuple[str, ...] = ("pl", "en")
 
 
 def normalize(value, warn: bool = True) -> str:
@@ -728,8 +733,19 @@ def language_from(cfg: dict, saved: str | None = None) -> str:
     return normalize((cfg.get("ui") or {}).get("language", DEFAULT))
 
 
+def set_dictation_languages(codes) -> None:
+    """Języki dyktowania do podpisów trybu Auto (pole {langs}). Brak listy albo pusta: zostają dotychczasowe."""
+    global _dictation_langs
+    if not isinstance(codes, (list, tuple)):
+        return
+    langs = tuple(str(c).strip().lower() for c in codes if str(c).strip())
+    if langs:
+        _dictation_langs = langs
+
+
 def setup(cfg: dict, saved: str | None = None) -> str:
     """Ustawia język interfejsu na cały czas działania programu i go zwraca."""
+    set_dictation_languages((cfg.get("language") or {}).get("allowed"))
     return set_language(language_from(cfg, saved))
 
 
@@ -743,6 +759,8 @@ def t(key: str, /, **kw) -> str:  # klucz tylko pozycyjnie: pole tekstu może si
         text = STRINGS.get(lang, {}).get(key)
         if text is None:
             continue
+        if "{langs}" in text:
+            kw = {"langs": "/".join(c.upper() for c in _dictation_langs), **kw}
         if not kw:
             return text
         try:
@@ -833,6 +851,6 @@ def key_label(name: str, names: dict | None = None) -> str:
 
 
 def lang_name(code) -> str:
-    """Nazwa języka dyktowania (pl, en, auto) w języku interfejsu; inne kody bez tłumaczenia (np. "de")."""
+    """Nazwa języka dyktowania (pl, en, de, auto) w języku interfejsu; inne kody bez tłumaczenia (np. "fr")."""
     key = f"lang.{code}"
     return t(key) if has(key) else str(code)

@@ -14,7 +14,7 @@ from cts_i18n import t
 log = logging.getLogger("cts.about")
 
 # Jedyne źródło wersji programu (pyproject.toml jej nie ma: aplikacja instaluje się z requirements.lock.txt).
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 APP_NAME = "ClicktoSpeak"
 # Adres publicznego repozytorium (odnośnik w oknie „O programie”; zmiana tylko tutaj).
 REPO_URL = "https://github.com/BCGKconsulting/ClicktoSpeak"

@@ -46,9 +46,9 @@ def test_model_has_every_field_in_both_languages(ui_lang):
 
 def test_texts_follow_variant_a():
     expected = {
-        "en": ("About ClicktoSpeak", "Version 1.0.0", "Built by Mateusz Kaczmarek · BCGK",
+        "en": ("About ClicktoSpeak", "Version 1.0.1", "Built by Mateusz Kaczmarek · BCGK",
                "Notify me about what's new", "Close"),
-        "pl": ("O programie ClicktoSpeak", "Wersja 1.0.0", "Zbudował Mateusz Kaczmarek · BCGK",
+        "pl": ("O programie ClicktoSpeak", "Wersja 1.0.1", "Zbudował Mateusz Kaczmarek · BCGK",
                "Powiadom mnie o nowościach", "Zamknij"),
     }
     for lang, (title, version, author, notify, close) in expected.items():
@@ -59,7 +59,7 @@ def test_texts_follow_variant_a():
 
 
 def test_single_version_source():
-    assert AB.__version__ == "1.0.0"
+    assert AB.__version__ == "1.0.1"
     assert AB.REPO_URL == "https://github.com/BCGKconsulting/ClicktoSpeak"
     assert AB.NOTIFY_URL == "https://bcgkconsulting.com/clicktospeak/#updates"
     assert AB.display_url("https://github.com/x/y") == "github.com/x/y"

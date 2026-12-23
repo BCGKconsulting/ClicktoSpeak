@@ -2,6 +2,14 @@
 
 All notable changes to ClicktoSpeak are listed here, newest first.
 
+## 1.0.1
+
+### Dictation languages
+- Languages other than Polish and English: the README describes how to add one in `config.toml`
+  (`[language] allowed`, optional style example in `[language.prompt]`). Measured for German.
+- The Auto entry in the tray menu and in Settings lists the languages from `[language] allowed` (for example
+  "PL/EN/DE") in place of a fixed "PL/EN". German is shown by its name.
+
 ## 1.0.0 — first public release
 
 First public release under the MIT License.

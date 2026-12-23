@@ -299,7 +299,8 @@ closes.
 
 - status and keys;
 - *Show last text…*, *Recent texts* (the last five transcriptions, in memory only; a click copies);
-- *Dictation language*: Auto (detect PL/EN), Polish, English;
+- *Dictation language*: Auto (detect PL/EN), Polish, English (more:
+  [Other dictation languages](#other-dictation-languages));
 - *Model*: `large-v3` (best quality, default) or `large-v3-turbo` (faster, see [Hardware requirements](#hardware-requirements));
 - *Features*: *Quick add* (paste into the active window without the result window), *Live preview*, *AI correction
   (local model)*, *AI correction in the CLOUD*, *Mic volume guard*, *Pause media when the microphone is in use*
@@ -358,6 +359,33 @@ Common settings:
 | `[live] mode` | `chunks` (default), `draft` (older quick draft) or `off` |
 | `[ui] language`, `quick_add`, `pulse_processing` | interface language, start value of Quick add, pulsing icon |
 | `[privacy] clipboard_history` | `false` (default) = keep the text out of the Win+V history and cloud clipboard |
+
+### Other dictation languages
+
+Polish and English are set up out of the box. The Whisper model knows more languages. To add one:
+
+1. In `config.toml`, section `[language]`, add the language code to `allowed`. For German:
+   `allowed = ["pl", "en", "de"]`.
+2. Optional: in `[language.prompt]`, add a style example in that language (a few short sentences, as for `pl`
+   and `en`). The template `config.example.toml` has one for German.
+3. Restart the program (*Quit*, then start again).
+
+The language then appears in the tray menu under *Dictation language* and *Transcribe a file*, and in
+*Settings…*. Auto chooses among all the languages in `allowed`.
+
+German was measured on 20 public test recordings (FLEURS, 4 minutes of speech, `large-v3` on the GPU). Without
+a style example 3.3% of the words were wrong, with the example 2.8%. In Auto with `pl`, `en` and `de` the program
+chose the right language in 40 of 40 recordings (20 German, 10 Polish, 10 English). Other languages were not
+measured.
+
+Limits:
+
+- The interface stays in English or Polish.
+- The separate keys that force a language exist only for Polish and English. Choose another language in the tray
+  menu or leave Auto.
+- The filter for stock phrases that the model adds after speech ("Thank you") knows only Polish and English
+  phrases. In the German test, silence or quiet noise left at the end of a recording did not add any text.
+- A language other than Polish, English and German is shown in the menu as its code.
 
 Command-line diagnostics (in the program folder, with a console):
 

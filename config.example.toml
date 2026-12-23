@@ -120,8 +120,11 @@ hf_hub_dir = "~/.cache/huggingface/hub"   # local model cache; the program downl
 # "large-v3" = "D:/models/faster-whisper-large-v3"
 
 [language]
-mode = "auto"                  # auto | pl | en  (starting value; change it in the tray)
+mode = "auto"                  # auto or a language from allowed (starting value; change it in the tray)
 allowed = ["pl", "en"]         # auto chooses only among these languages
+                               # Another language: add its Whisper code, e.g. ["pl", "en", "de"] for German. After
+                               # a restart it appears in the tray menu and in Settings (README, "Other dictation
+                               # languages").
 mismatch_warning = false       # OFF. true = when you force a language with a key and the recording sounds completely
                                # different, the program shows a warning window (and does not paste the text in quick add).
                                # It then costs an extra language check on every forced dictation.
@@ -143,6 +146,9 @@ vocabulary_file = "vocabulary.txt"   # vocabulary of proper names (people, clien
 # On speech with pauses all variants give the same result. Empty string = no example.
 pl = "Dobrze. Wyjaśnię to teraz krótko. To jest proste, naprawdę. Masz teraz chwilę? Tak, oczywiście. Nie ma problemu."
 en = "Okay. Let me explain this briefly. It is simple, really. Do you have a moment? Yes, of course. No problem."
+# A language added to allowed can have its own example (without one the model gets only the names vocabulary).
+# Measured for German on 20 test recordings: 48 punctuation marks without the example, 55 with it.
+# de = "Gut. Ich erkläre das jetzt kurz. Es ist einfach, wirklich. Hast du einen Moment? Ja, natürlich. Kein Problem."
 
 [ui]
 language = "en"                # interface language: en | pl

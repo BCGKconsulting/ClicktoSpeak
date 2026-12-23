@@ -302,7 +302,8 @@ i zamyka.
 
 - stan i klawisze;
 - *Pokaż ostatni tekst…*, *Ostatnie teksty* (pięć ostatnich transkrypcji, tylko w pamięci; klik kopiuje);
-- *Język dyktowania*: Auto (wykrywanie PL/EN), polski, angielski;
+- *Język dyktowania*: Auto (wykrywanie PL/EN), polski, angielski (więcej:
+  [Inne języki dyktowania](#inne-języki-dyktowania));
 - *Model*: `large-v3` (najlepsza jakość, domyślny) albo `large-v3-turbo` (szybszy, patrz [Wymagania sprzętowe](#wymagania-sprzętowe));
 - *Funkcje*: *Szybkie wklejanie* (wklejenie do aktywnego okna bez okienka z wynikiem), *Podgląd na żywo*,
   *Korekta AI (lokalny model)*, *Korekta AI w CHMURZE*, *Pilnowanie głośności mikrofonu*, *Pauza multimediów, gdy
@@ -364,6 +365,32 @@ Najczęstsze ustawienia:
 | `[live] mode` | `chunks` (domyślnie), `draft` (starszy szybki brudnopis) albo `off` |
 | `[ui] language`, `quick_add`, `pulse_processing` | język interfejsu, wartość startowa szybkiego wklejania, pulsująca ikona |
 | `[privacy] clipboard_history` | `false` (domyślnie) = tekst poza historią Win+V i schowkiem w chmurze |
+
+### Inne języki dyktowania
+
+Polski i angielski są ustawione od razu. Model Whisper zna więcej języków. Żeby dodać kolejny:
+
+1. W `config.toml`, w sekcji `[language]`, dopisz kod języka do `allowed`. Dla niemieckiego:
+   `allowed = ["pl", "en", "de"]`.
+2. Opcjonalnie: w `[language.prompt]` dopisz wzorzec stylu w tym języku (kilka krótkich zdań, jak dla `pl`
+   i `en`). Wzorzec `config.example.toml` ma gotowy przykład dla niemieckiego.
+3. Uruchom program ponownie (*Zakończ*, potem start).
+
+Język pojawia się wtedy w menu w trayu w *Język dyktowania* i *Transkrybuj plik* oraz w *Ustawienia…*. Tryb Auto
+wybiera spośród wszystkich języków z `allowed`.
+
+Niemiecki został zmierzony na 20 publicznych nagraniach testowych (FLEURS, 4 minuty mowy, `large-v3` na GPU).
+Bez wzorca stylu błędnych było 3,3% słów, ze wzorcem 2,8%. W trybie Auto z `pl`, `en` i `de` program wybrał
+właściwy język w 40 z 40 nagrań (20 niemieckich, 10 polskich, 10 angielskich). Innych języków nie mierzono.
+
+Ograniczenia:
+
+- Interfejs zostaje po angielsku albo po polsku.
+- Osobne klawisze wymuszające język są tylko dla polskiego i angielskiego. Inny język wybierasz w menu w trayu
+  albo zostawiasz Auto.
+- Filtr zdań, które model dopisuje po mowie („Dziękuję”), zna tylko frazy polskie i angielskie. W teście
+  niemieckiego cisza albo cichy szum na końcu nagrania nie dodały żadnego tekstu.
+- Język inny niż polski, angielski i niemiecki widać w menu jako kod.
 
 Diagnostyka z wiersza poleceń (w katalogu programu, z konsolą):
 
